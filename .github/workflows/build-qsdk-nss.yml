@@ -114,7 +114,9 @@ jobs:
           grep -E '^CONFIG_TARGET_ipq50xx_arm_DEVICE_cmcc_rax3000q=y' .config
 
           echo "== 核心包 =="
-          for p in luci-app-passwall xray-core; do
+          for p in luci-app-passwall xray-core \
+                   kmod-wireguard wireguard-tools luci-proto-wireguard luci-app-wireguard \
+                   frpc luci-app-frpc; do
             grep -q "^CONFIG_PACKAGE_${p}=y" .config || {
               echo "::error::${p} 没有被选中"
               exit 1
@@ -247,6 +249,7 @@ jobs:
             ImmortalWrt 21.02 + QSDK 5.4（Wi-Fi + NSS 硬件加速），适用于 CMCC RAX3000Q / RAX3000QY。
 
             预置：LuCI 中文界面 + Argon 主题
+            扩展：WireGuard（内核态 VPN）+ FRP 客户端
             默认：管理地址 http://192.168.10.1，root / root，SSID RAX3000（开放网络）
 
             刷机：进 U-Boot 网页刷 `nand-factory.ubi`；

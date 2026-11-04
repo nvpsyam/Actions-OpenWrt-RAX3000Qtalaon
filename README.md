@@ -13,6 +13,7 @@
 | 软件中心 | **iStore** —— 一级菜单，可在线搜索安装插件 |
 | 设置向导 | 「系统 → 设置向导」一键切换：正常路由 / 旁路由 / 无线接入点 |
 | 网络检测 | 自动检测并显示出口 IP、归属地与国内外站点连通性 |
+| VPN / 穿透 | WireGuard（内核态，服务端/客户端）、FRP 客户端（LuCI 管理） |
 | 附带 | `luci-app-ddns-go` 动态域名、`luci-app-ttyd` 网页终端 |
 | 系统兼容 | 同时支持 `cmcc,rax3000q` 与 `cmcc,rax3000qy` |
 
@@ -82,6 +83,16 @@ U-Boot 与刷机方法见 [sfxfs/rax3000qy-OpenWrt](https://github.com/sfxfs/rax
 ### DDNS-Go
 
 **服务 → DDNS-Go**，填入服务商与令牌即可使用动态域名。
+
+### WireGuard
+
+**网络 → 接口 → 添加新接口**，协议选 **WireGuard VPN**，可配置本机作为服务端或客户端；
+密钥、对端与路由均在 LuCI 页面内完成，点「状态 → WireGuard」可查看握手与流量。
+
+### FRP
+
+**服务 → FRP 客户端**，填写服务器地址、端口与令牌，再添加需要穿透的规则即可。
+`frpc` 已随固件预装，无需另装。
 
 ---
 

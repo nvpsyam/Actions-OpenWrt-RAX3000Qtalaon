@@ -123,8 +123,6 @@ CONFIG_PACKAGE_xray-core=y
 # 与 PassWall 无关的应用：连中文包一起关（只关应用的话，中文包会把它拉回来）
 # CONFIG_PACKAGE_luci-app-zerotier is not set
 # CONFIG_PACKAGE_luci-i18n-zerotier-zh-cn is not set
-# CONFIG_PACKAGE_luci-app-frpc is not set
-# CONFIG_PACKAGE_luci-i18n-frpc-zh-cn is not set
 # CONFIG_PACKAGE_luci-app-upnp is not set
 # CONFIG_PACKAGE_luci-i18n-upnp-zh-cn is not set
 # CONFIG_PACKAGE_luci-app-autoreboot is not set
@@ -158,6 +156,18 @@ CONFIG_PACKAGE_luci-i18n-ttyd-zh-cn=y
 CONFIG_PACKAGE_luci-app-ddns-go=y
 CONFIG_PACKAGE_ddns-go=y
 CONFIG_PACKAGE_luci-i18n-ddns-go-zh-cn=y
+
+# ---- WireGuard（内核态 VPN，可做服务端/客户端）----
+CONFIG_PACKAGE_kmod-wireguard=y
+CONFIG_PACKAGE_wireguard-tools=y
+CONFIG_PACKAGE_luci-proto-wireguard=y
+CONFIG_PACKAGE_luci-app-wireguard=y
+CONFIG_PACKAGE_luci-i18n-wireguard-zh-cn=y
+
+# ---- FRP 内网穿透（frpc 客户端 + LuCI 界面）----
+CONFIG_PACKAGE_frpc=y
+CONFIG_PACKAGE_luci-app-frpc=y
+CONFIG_PACKAGE_luci-i18n-frpc-zh-cn=y
 # uHTTPd 只移除它的配置界面（luci-app-uhttpd），uhttpd 本体必须留着：
 # 它是 LuCI 的 Web 服务器，关掉之后管理页面就打不开了
 # CONFIG_PACKAGE_luci-app-uhttpd is not set
