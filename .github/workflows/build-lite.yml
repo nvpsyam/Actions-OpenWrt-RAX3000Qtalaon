@@ -22,7 +22,7 @@ env:
   CONFIG_FILE: configs/qsdk-nss.config
   DIY_SH: scripts/diy-qsdk.sh
   TARGET_PATH: ipq50xx/arm
-  TZ: Asia/Shanghai
+  TZ: Asia/Jakarta
 
 jobs:
   build:
